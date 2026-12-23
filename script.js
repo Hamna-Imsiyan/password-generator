@@ -47,3 +47,71 @@ async function copyPassword() {
         document.getElementById("message").textContent = "Press Ctrl+C to copy.";
     }
 }
+
+function checkPasswordStrength(password) {
+
+    let score = 0;
+
+    // Check password length
+    if (password.length >= 8) {
+        score++;
+    }
+
+    if (password.length >= 12) {
+        score++;
+    }
+
+    // Check for lowercase letters
+    if (/[a-z]/.test(password)) {
+        score++;
+    }
+
+    // Check for uppercase letters
+    if (/[A-Z]/.test(password)) {
+        score++;
+    }
+
+    // Check for numbers
+    if (/[0-9]/.test(password)) {
+        score++;
+    }
+
+    // Check for special characters
+    if (/[^A-Za-z0-9]/.test(password)) {
+        score++;
+    }
+
+    let strength = "";
+    let color = "";
+    let width = "";
+
+    if (score <= 2) {
+        strength = "Weak";
+        color = "#ef4444";
+        width = "25%";
+    } 
+    else if (score <= 3) {
+        strength = "Medium";
+        color = "#f59e0b";
+        width = "50%";
+    } 
+    else if (score <= 4) {
+        strength = "Strong";
+        color = "#22c55e";
+        width = "75%";
+    } 
+    else {
+        strength = "Very Strong";
+        color = "#16a34a";
+        width = "100%";
+    }
+
+    // Update strength text
+    document.getElementById("strength-text").textContent = strength;
+
+    // Update progress bar
+    const progress = document.getElementById("strength-progress");
+
+    progress.style.width = width;
+    progress.style.backgroundColor = color;
+}
