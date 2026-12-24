@@ -1,3 +1,4 @@
+
 function generatePassword() {
     const length = Number(document.getElementById("length").value);
 
@@ -8,14 +9,17 @@ function generatePassword() {
 
     let characters = "abcdefghijklmnopqrstuvwxyz";
 
-    if (document.getElementById("uppercase").checked)
+    if (document.getElementById("uppercase").checked) {
         characters += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    }
 
-    if (document.getElementById("numbers").checked)
+    if (document.getElementById("numbers").checked) {
         characters += "0123456789";
+    }
 
-    if (document.getElementById("symbols").checked)
+    if (document.getElementById("symbols").checked) {
         characters += "!@#$%^&*()";
+    }
 
     let password = "";
 
@@ -32,6 +36,54 @@ function generatePassword() {
 
     document.getElementById("password").value = password;
     document.getElementById("message").textContent = "";
+
+    // Update password strength
+    checkPasswordStrength(password);
+}
+
+function checkPasswordStrength(password) {
+    let score = 0;
+
+    // Check password length
+    if (password.length >= 8) score++;
+    if (password.length >= 12) score++;
+    if (password.length >= 16) score++;
+    if (password.length >= 20) score++;
+
+    // Check character variety
+    if (/[a-z]/.test(password)) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    const strengthText = document.getElementById("strength-text");
+    const progress = document.getElementById("strength-progress");
+
+    let strength;
+    let color;
+    let width;
+
+    if (score <= 3) {
+        strength = "Weak";
+        color = "#ef4444";
+        width = "25%";
+    } else if (score <= 5) {
+        strength = "Medium";
+        color = "#f59e0b";
+        width = "50%";
+    } else if (score <= 7) {
+        strength = "Strong";
+        color = "#22c55e";
+        width = "75%";
+    } else {
+        strength = "Very Strong";
+        color = "#16a34a";
+        width = "100%";
+    }
+
+    strengthText.textContent = strength;
+    progress.style.width = width;
+    progress.style.backgroundColor = color;
 }
 
 async function copyPassword() {
@@ -44,74 +96,7 @@ async function copyPassword() {
         document.getElementById("message").textContent = "Password copied!";
     } catch {
         document.getElementById("password").select();
-        document.getElementById("message").textContent = "Press Ctrl+C to copy.";
+        document.getElementById("message").textContent =
+            "Press Ctrl+C to copy.";
     }
-}
-
-function checkPasswordStrength(password) {
-
-    let score = 0;
-
-    // Check password length
-    if (password.length >= 8) {
-        score++;
-    }
-
-    if (password.length >= 12) {
-        score++;
-    }
-
-    // Check for lowercase letters
-    if (/[a-z]/.test(password)) {
-        score++;
-    }
-
-    // Check for uppercase letters
-    if (/[A-Z]/.test(password)) {
-        score++;
-    }
-
-    // Check for numbers
-    if (/[0-9]/.test(password)) {
-        score++;
-    }
-
-    // Check for special characters
-    if (/[^A-Za-z0-9]/.test(password)) {
-        score++;
-    }
-
-    let strength = "";
-    let color = "";
-    let width = "";
-
-    if (score <= 2) {
-        strength = "Weak";
-        color = "#ef4444";
-        width = "25%";
-    } 
-    else if (score <= 3) {
-        strength = "Medium";
-        color = "#f59e0b";
-        width = "50%";
-    } 
-    else if (score <= 4) {
-        strength = "Strong";
-        color = "#22c55e";
-        width = "75%";
-    } 
-    else {
-        strength = "Very Strong";
-        color = "#16a34a";
-        width = "100%";
-    }
-
-    // Update strength text
-    document.getElementById("strength-text").textContent = strength;
-
-    // Update progress bar
-    const progress = document.getElementById("strength-progress");
-
-    progress.style.width = width;
-    progress.style.backgroundColor = color;
 }
