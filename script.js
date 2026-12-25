@@ -100,3 +100,34 @@ async function copyPassword() {
             "Press Ctrl+C to copy.";
     }
 }
+
+
+// Theme Toggle Functionality
+
+const themeToggle = document.getElementById("theme-toggle");
+
+// Check previously saved theme
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+    themeToggle.textContent = "🌙 Dark Mode";
+} else {
+    document.body.classList.remove("light-mode");
+    themeToggle.textContent = "☀️ Light Mode";
+}
+
+// Switch between themes
+themeToggle.addEventListener("click", function () {
+
+    document.body.classList.toggle("light-mode");
+
+    if (document.body.classList.contains("light-mode")) {
+        themeToggle.textContent = "🌙 Dark Mode";
+        localStorage.setItem("theme", "light");
+    } else {
+        themeToggle.textContent = "☀️ Light Mode";
+        localStorage.setItem("theme", "dark");
+    }
+
+});

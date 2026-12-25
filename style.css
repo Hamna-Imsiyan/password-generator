@@ -91,3 +91,61 @@ button {
     transition: width 0.3s ease, background 0.3s ease;
 }
 
+/* Header Styling */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.header h2 {
+    margin: 0;
+}
+
+.theme-toggle {
+    width: auto;
+    padding: 8px 12px;
+    margin: 0;
+    background: #334155;
+    color: white;
+    font-size: 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+
+
+/* Light Theme */
+
+body.light-mode {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+body.light-mode .container {
+    background: #ffffff;
+    color: #1e293b;
+}
+
+body.light-mode input[type="text"],
+body.light-mode input[type="number"] {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+body.light-mode .strength-bar {
+    background: #cbd5e1;
+}
+
+body.light-mode .theme-toggle {
+    background: #1e293b;
+    color: white;
+}
+
+body.light-mode .copy {
+    background: #e2e8f0;
+    color: #1e293b;
+}
